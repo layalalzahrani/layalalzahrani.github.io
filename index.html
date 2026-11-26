@@ -296,6 +296,85 @@ body{counter-reset:k}
 .totop:hover{background:var(--signal);transform:translateY(-3px)}
 .totop svg{width:18px;height:18px}
 :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:6px}
+
+/* ===== v2 UI/UX upgrade ===== */
+/* availability pill */
+.avail{display:inline-flex;align-items:center;gap:9px;background:#176b4d14;color:#176b4d;border:1px solid #176b4d33;border-radius:999px;padding:6px 14px 6px 12px;font-size:13.5px;font-weight:600;margin:0 0 18px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#1f9d55;position:relative;flex:none}
+.avail i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #1f9d55;opacity:.6;animation:ping 1.8s ease-out infinite}
+@keyframes ping{to{transform:scale(2.2);opacity:0}}
+/* hero name entrance */
+h1 .en,h1 .ar{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+h1 i{display:inline-block;animation:dotpop .5s .75s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -20% 0)}}
+@keyframes dotpop{from{transform:scale(0)}to{transform:scale(1)}}
+/* proof card tilt + shine */
+.proof{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.proof:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 40px 80px #2b2b2b40}
+[dir=rtl] .proof:hover{transform:translateY(-6px) rotate(.6deg)}
+/* mobile quick stats */
+.qs{display:none}
+@media (max-width:900px){
+ .qs{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:8px;align-items:stretch;margin:18px 0 0}
+ .qs img{width:58px;height:58px;border-radius:16px;object-fit:cover;align-self:center}
+ .qs div{background:var(--frame);color:#fff;border-radius:16px;padding:10px 10px 9px;display:flex;flex-direction:column;justify-content:center}
+ .qs b{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:24px;line-height:1;direction:ltr!important;unicode-bidi:bidi-override!important}
+ [dir=rtl] .qs b{text-align:right}
+ .qs b.red{color:#ff4d61}
+ .qs span{font-size:11px;line-height:1.3;color:#ffffffc0;margin-top:4px}
+ .proof .me{display:none}
+}
+/* mobile menu */
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;place-items:center;color:var(--ink);flex:none}
+.burger svg{width:18px;height:18px}
+@media (max-width:860px){.burger{display:grid}.lang{margin-inline-start:auto}}
+.sheet{position:fixed;inset:0;z-index:30;background:#1b1d20f2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;padding:22px clamp(20px,6vw,40px) 34px;opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet .x{align-self:flex-end;width:44px;height:44px;border-radius:50%;border:1.5px solid #ffffff55;background:none;color:#fff;font-size:22px;cursor:pointer}
+.sheet nav{display:flex;flex-direction:column;gap:4px;margin-top:18px}
+.sheet nav a{color:#fff;text-decoration:none;font-size:30px;font-weight:700;padding:8px 0;border-bottom:1px solid #ffffff1a;transform:translateY(10px);opacity:0;transition:transform .4s,opacity .4s,color .2s}
+.sheet.open nav a{transform:none;opacity:1}
+.sheet nav a:hover{color:#ff4d61}
+.sheet .sa{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet .sa a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px;text-decoration:none;font-weight:600;color:#fff;border:1px solid #ffffff40}
+.sheet .sa a.w{background:#1f9d55;border-color:#1f9d55}
+.sheet .sa svg{width:18px;height:18px}
+body.lock{overflow:hidden}
+/* dark impact band */
+#impact{background:var(--frame);color:#fff;border-top:0!important;position:relative;overflow:hidden}
+#impact::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#d7263d30,transparent 65%);top:-220px;inset-inline-end:-160px;pointer-events:none}
+#impact h2{color:#fff}
+#impact .intro{color:#ffffffa8}
+#impact .kicker{color:#ff4d61}
+#impact .num{background:#ffffff0a;border-color:#ffffff1f;box-shadow:none}
+#impact .num:hover{background:#ffffff12;border-color:#ff4d6199}
+#impact .num.hot b{color:#ff4d61}
+#impact .num p{color:#ffffffd0}
+#impact .num small{color:#ffffff80}
+#impact + section{border-top:0}
+/* collapsible long lists */
+.more-wrap{position:relative}
+.more-wrap.clip ul{max-height:340px;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.morebtn{margin-top:10px;font:inherit;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink);transition:border-color .2s}
+.morebtn:hover{border-color:var(--signal)}
+/* case cards */
+.case{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.case:hover{transform:translateY(-4px);box-shadow:0 28px 56px #2b2b2b1c;border-color:#d7263d55}
+.arts a.new{border-color:var(--signal);background:#fff}
+.arts a.new small::after{content:" · NEW";color:var(--ink)}
+[dir=rtl] .arts a.new small::after{content:" · جديد"}
+/* sticky mobile action bar */
+.mbar{display:none}
+@media (max-width:760px){
+ .mbar{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:12;background:#2b2b2bf2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px;border-radius:20px;box-shadow:0 16px 36px #0005;transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+ .mbar.show{transform:none}
+ .mbar a{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;padding:12px 6px;color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+ .mbar a.w{background:#1f9d55}
+ .mbar a:not(.w){background:#ffffff14}
+ .mbar svg{width:17px;height:17px;flex:none}
+ .totop{bottom:92px}
+ body{padding-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -315,15 +394,18 @@ body{counter-reset:k}
     <a href="#contact"><span data-en>Contact</span><span data-ar>تواصل</span></a>
   </nav>
   <button class="lang" id="lang" type="button" aria-label="Switch language">عربي</button>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 
 <main id="home">
 <div class="wrap hero">
   <div class="rv">
+    <p class="avail"><i></i><span data-en>Open to summer 2027 internships</span><span data-ar>متاحة لتدريب صيف 2027 والعمل عن بُعد</span></p>
     <p class="hi"><span data-en>Hi, I'm</span><span data-ar>أهلًا، أنا</span></p>
     <h1><span class="en" data-en>LAYAL<i>.</i></span><span class="ar" data-ar>ليال<i>.</i></span></h1>
     <p class="role"><span data-en>PR &amp; Marketing Communications Specialist</span><span data-ar>أخصائية علاقات عامة واتصال تسويقي</span></p>
     <p class="where"><span data-en>Cybercast · AI Cast · SaudiCon · Open to roles across Saudi Arabia, the GCC and internationally</span><span data-ar>سايبركاست · <bdi>AI Cast</bdi> · مؤتمرات السعودية · متاحة للعمل في جميع مناطق المملكة والخليج ودوليًا</span></p>
+    <div class="qs" aria-hidden="true"><img src="data:image/webp;base64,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" alt=""><div><b class="red">20×</b><span data-en>B2B benchmark</span><span data-ar>المعدل العالمي</span></div><div><b>5+</b><span data-en>tech events</span><span data-ar>فعاليات تقنية</span></div><div><b class="red">520+</b><span data-en>articles</span><span data-ar>خبر ومقال</span></div></div>
     <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-en>Gmedia-licensed PR Specialist</span><span data-ar>مرخّصة من الهيئة العامة لتنظيم الإعلام</span></span>
     <p class="lead"><span data-en>I manage media partnerships and communications across three regional media platforms, and I measure every result. My partnerships include LEAP 2026, Black Hat MEA, GISEC Global and Global AI Show.</span><span data-ar>أدير الشراكات الإعلامية والاتصال في ثلاث منصات إعلامية، وأقيس أثر كل ما أنفّذه بالأرقام. من شراكاتي: <bdi>LEAP 2026</bdi> و<bdi>Black Hat MEA</bdi> و<bdi>GISEC Global</bdi> و<bdi>Global AI Show</bdi>.</span></p>
     <div class="links">
@@ -509,6 +591,7 @@ body{counter-reset:k}
   </div>
   <h3 class="arth rv"><span data-en>Selected articles</span><span data-ar>مقالات مختارة</span><em><span data-en>Published in Arabic</span><span data-ar>منشورة بالعربية</span></em></h3>
   <ul class="arts rv">
+    <li><a class="new" href="https://x.com/LayalFinance/status/2124031349317140843" target="_blank" rel="noopener"><small><span data-en>X Article</span><span data-ar>مقال على X</span></small><span data-en>They paid millions to rebrand, then went back: lessons from Tropicana, Gap and Burberry</span><span data-ar>دفعوا ملايين عشان يغيرون هويتهم.. وبعدها رجعوا للقديمة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
     <li><a href="https://cybersecuritycast.com/%d8%a8%d9%86%d8%b3%d8%a8%d8%a9-99-8-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%88%d9%84%d9%89-%d8%b9%d8%a7%d9%84%d9%85%d9%8a%d8%a7-%d9%81%d9%8a-2/" target="_blank" rel="noopener"><small><span data-en>Cybercast</span><span data-ar>سايبركاست</span></small><span data-en>Saudi Arabia ranks first globally in securing internet routing (RPKI RoV) at 99.8%</span><span data-ar>بنسبة 99.8%، السعودية الأولى عالميًا في تفعيل تقنية تأمين توجيه حركة الإنترنت (<bdi>RPKI RoV</bdi>)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
     <li><a href="https://cybersecuritycast.com/nca-cybersecurity-economic-indicators-2026/" target="_blank" rel="noopener"><small><span data-en>Cybercast</span><span data-ar>سايبركاست</span></small><span data-en>NCA publishes the 2026 economic indicators of Saudi Arabia's cybersecurity sector</span><span data-ar>الهيئة الوطنية للأمن السيبراني تصدر تقريرها حول أبرز المؤشرات الاقتصادية في قطاع الأمن السيبراني بالمملكة 2026</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
     <li><a href="https://cybersecuritycast.com/%d8%a7%d9%84%d8%ac%d8%af%d9%88%d9%84-%d8%a7%d9%84%d8%b2%d9%85%d9%86%d9%8a-%d8%a7%d9%84%d9%85%d8%b6%d8%ba%d9%88%d8%b7-%d9%81%d9%8a-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9-%d8%a7%d9%84%d9%85/" target="_blank" rel="noopener"><small><span data-en>Cybercast</span><span data-ar>سايبركاست</span></small><span data-en>Saudi Arabia's compressed timeline: the security dilemma of legacy systems meeting rapid change</span><span data-ar>الجدول الزمني المضغوط في السعودية: المعضلة الأمنية في تلاقي الأنظمة القديمة مع التسارع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
@@ -695,6 +778,17 @@ body{counter-reset:k}
 </div>
 
 <footer class="band"><b>Layal | PR • Trader™</b><span class="dot"></span><span class="h">© 2026 · @LayalFinance</span></footer>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu"><button class="x" id="sheetx" type="button" aria-label="Close">×</button><nav>
+    <a href="#impact"><span data-en>Impact</span><span data-ar>النتائج</span></a>
+    <a href="#work"><span data-en>Work</span><span data-ar>الأعمال</span></a>
+    <a href="#timeline"><span data-en>Timeline</span><span data-ar>المحطات</span></a>
+    <a href="#writing"><span data-en>Writing</span><span data-ar>كتاباتي</span></a>
+    <a href="#experience"><span data-en>Experience</span><span data-ar>الخبرة</span></a>
+    <a href="#credentials"><span data-en>Credentials</span><span data-ar>الشهادات</span></a>
+    <a href="#about"><span data-en>About</span><span data-ar>نبذة عني</span></a>
+    <a href="#contact"><span data-en>Contact</span><span data-ar>تواصل</span></a>
+  </nav><div class="sa"><a class="w" href="https://wa.me/966553096437" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.2-3.6-.8-3-1.2-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.3Z"/></svg><span data-en>WhatsApp</span><span data-ar>واتساب</span></a><a href="Layal_Alzahrani-CV.pdf" download="Layal_Alzahrani_CV.pdf"><span data-en>Download CV</span><span data-ar>السيرة الذاتية</span></a></div></div>
+<div class="mbar" id="mbar"><a class="w" href="https://wa.me/966553096437" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.2-3.6-.8-3-1.2-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.3Z"/></svg><span data-en>WhatsApp</span><span data-ar>واتساب</span></a><a href="Layal_Alzahrani-CV.pdf" download="Layal_Alzahrani_CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-en>CV</span><span data-ar>السيرة</span></a><a href="mailto:layal.finance@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span data-en>Email</span><span data-ar>إيميل</span></a></div>
 <button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
 
 <script>
@@ -758,6 +852,31 @@ body{counter-reset:k}
 function u(){var r=tl.getBoundingClientRect(),mid=innerHeight*0.62,h=Math.max(0,Math.min(r.height-16,mid-r.top));f.style.height=h+'px';
 li.forEach(function(x){x.classList.toggle('on',x.getBoundingClientRect().top+8<mid)})}
 addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();
+
+(function(){
+ var b=document.getElementById('burger'),sh=document.getElementById('sheet'),x=document.getElementById('sheetx');
+ function open(o){sh.classList.toggle('open',o);document.body.classList.toggle('lock',o);b.setAttribute('aria-expanded',o);
+   [].forEach.call(sh.querySelectorAll('nav a'),function(a,i){a.style.transitionDelay=o?(60+i*40)+'ms':'0ms'});}
+ b.addEventListener('click',function(){open(true)});x.addEventListener('click',function(){open(false)});
+ sh.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){open(false)})});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
+ // collapsible long lists
+ document.querySelectorAll('.job .panel, .job').forEach(function(p){
+   p.querySelectorAll(':scope > ul').forEach(function(ul){
+     if(ul.children.length<5||ul.parentNode.classList.contains('more-wrap'))return;
+     var w=document.createElement('div');w.className='more-wrap clip';if(ul.hasAttribute('data-en'))w.setAttribute('data-en','');if(ul.hasAttribute('data-ar'))w.setAttribute('data-ar','');ul.parentNode.insertBefore(w,ul);w.appendChild(ul);
+     var bt=document.createElement('button');bt.type='button';bt.className='morebtn';
+     function lbl(){var ar=document.documentElement.dir==='rtl',c=w.classList.contains('clip');bt.textContent=c?(ar?'عرض المزيد':'Show more'):(ar?'عرض أقل':'Show less');}
+     lbl();bt.addEventListener('click',function(){w.classList.toggle('clip');lbl();});
+     document.getElementById('lang').addEventListener('click',function(){setTimeout(lbl,0)});
+     w.appendChild(bt);
+   });
+ });
+ // mobile bar: show after hero, hide at contact
+ var mb=document.getElementById('mbar'),hero=document.querySelector('.hero'),ct=document.getElementById('contact');
+ function u(){var hb=hero.getBoundingClientRect().bottom,cr=ct.getBoundingClientRect().top;mb.classList.toggle('show',hb<0&&cr>innerHeight*0.85);}
+ addEventListener('scroll',u,{passive:true});u();
+})();
 </script>
 </body>
 </html>
